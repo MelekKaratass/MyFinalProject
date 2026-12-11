@@ -34,7 +34,7 @@ namespace Business.Concrete
         {
             //iş kodları buraya yazılacak
             //yetkisi var mı? gibi
-            if(DateTime.Now.Hour == 22)
+            if(DateTime.Now.Hour == 21)
             {
                 return new ErrorDataResult<List<Product>>(Messages.MaintenanceTime);
             }

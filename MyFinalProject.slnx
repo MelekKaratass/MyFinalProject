@@ -4,4 +4,5 @@
   <Project Path="Core/Core.csproj" Id="8cc0f653-e0f5-482a-b9a7-cedafc62ff84" />
   <Project Path="DataAccess/DataAccess.csproj" />
   <Project Path="Entities/Entities.csproj" />
+  <Project Path="WebAPI/WebAPI.csproj" Id="ff464224-7cee-4071-a46b-71106ecaa6c2" />
 </Solution>
