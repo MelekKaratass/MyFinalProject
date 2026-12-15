@@ -9,10 +9,12 @@ using System.Text;
 namespace Core.Aspects.Autofac.Validation
 {
     public class ValidationAspect : MethodInterception
+    //aspect: metodun başında çalışacak kodlar için kullanılır.
     {
         private Type _validatorType;
         public ValidationAspect(Type validatorType)
         {
+            //defensive coding: savunmacı programlama
             if (!typeof(IValidator).IsAssignableFrom(validatorType))
             {
                 throw new System.Exception("AspectMessages.WrongValidationType");
