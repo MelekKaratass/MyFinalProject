@@ -11,7 +11,8 @@ namespace Business.ValidationRules.FluentValidation
         public ProductValidator()
         {
             RuleFor(p => p.ProductName).NotEmpty().MinimumLength(2);
-            RuleFor(p => p.UnitPrice).NotEmpty().GreaterThan(0).GreaterThanOrEqualTo(10).When(p => p.CategoryId == 1);
+            RuleFor(p => p.UnitPrice).NotEmpty();
+            RuleFor(p => p.UnitPrice).GreaterThan(0).GreaterThanOrEqualTo(10).When(p => p.CategoryId == 1);
 
             //Custom validation rule
             RuleFor(p => p.ProductName).Must(StartWithA).WithMessage("Product name must start with A.");
