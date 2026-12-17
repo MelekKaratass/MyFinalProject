@@ -17,5 +17,8 @@ namespace Business.Abstract
         IResult Update(Product product);
         IResult Add(Product product);
 
+        //transactional: Bir metodun içinde birden fazla işlem yapılacaksa ve bu işlemlerden herhangi biri başarısız olursa diğer işlemler de geri alınır. Bu sayede veri bütünlüğü sağlanır. Örneğin bir ürün eklenirken stoktan düşülmesi gerekiyor. Eğer stoktan düşme işlemi başarısız olursa ürün ekleme işlemi de geri alınır. Bu sayede veri bütünlüğü sağlanır.
+        IResult AddTransactionalTest(Product product);
+
     }
 }
