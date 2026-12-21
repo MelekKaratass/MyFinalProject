@@ -17,6 +17,9 @@ using Core.DependencyResolvers;
 
 var builder = WebApplication.CreateBuilder(args);// 1. İnşaatçıyı başlat (Program.cs)
 // Autofac modülünde muadil olan kodu ekledik. AutofacBusinessModule.cs dosyasında yaptığımız işlemleri burada da yapıyoruz. Bu sayede bağımlılıkları çözümlemiş oluyoruz.
+
+// Sadece yerel Angular arayüzünün (localhost:4200) tüm başlık ve HTTP metotlarıyla API'ye erişmesine izin veren CORS politikası.
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowOrigin",
@@ -72,6 +75,8 @@ builder.Services.AddDependencyResolvers(new ICoreModule[] {
     new CoreModule()
 });
 var app = builder.Build();// 2. Uygulamayı inşa et (Program.cs)
+
+//Tanımlanan "AllowOrigin" CORS politikasını istek hattına (middleware) dahil eder.
 app.UseCors("AllowOrigin");
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
