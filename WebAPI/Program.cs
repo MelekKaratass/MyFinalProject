@@ -17,6 +17,16 @@ using Core.DependencyResolvers;
 
 var builder = WebApplication.CreateBuilder(args);// 1. İnşaatçıyı başlat (Program.cs)
 // Autofac modülünde muadil olan kodu ekledik. AutofacBusinessModule.cs dosyasında yaptığımız işlemleri burada da yapıyoruz. Bu sayede bağımlılıkları çözümlemiş oluyoruz.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowOrigin",
+        builder => builder.WithOrigins("http://localhost:4200")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod());
+});
+
+
+
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 
 builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
@@ -62,7 +72,7 @@ builder.Services.AddDependencyResolvers(new ICoreModule[] {
     new CoreModule()
 });
 var app = builder.Build();// 2. Uygulamayı inşa et (Program.cs)
-
+app.UseCors("AllowOrigin");
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
