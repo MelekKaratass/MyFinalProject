@@ -40,8 +40,6 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 // Middleware pipeline kısmında:
-app.UseExceptionHandler();
-
 
 // Add services to the container.
 
@@ -80,7 +78,7 @@ builder.Services.AddDependencyResolvers(new ICoreModule[] {
     new CoreModule()
 });
 var app = builder.Build();// 2. Uygulamayı inşa et (Program.cs)
-
+app.UseExceptionHandler();
 //Tanımlanan "AllowOrigin" CORS politikasını istek hattına (middleware) dahil eder.
 app.UseCors("AllowOrigin");
 // Configure the HTTP request pipeline.
