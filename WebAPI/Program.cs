@@ -36,6 +36,11 @@ builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
 {
     containerBuilder.RegisterModule(new AutofacBusinessModule());
 });
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+// Middleware pipeline kısmında:
+app.UseExceptionHandler();
 
 
 // Add services to the container.
