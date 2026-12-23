@@ -1,4 +1,4 @@
-﻿using Business.Abstract;
+using Business.Abstract;
 using Business.BusinessAspects.Autofac;
 using Business.Constants;
 using Business.ValidationRules.FluentValidation;
@@ -96,6 +96,18 @@ namespace Business.Concrete
         public IResult Update(Product product)
         {
             throw new NotImplementedException();
+        }
+
+        [CacheRemoveAspect("IProductService.Get")]
+        public IResult Delete(Product product)
+        {
+            if (product == null || product.ProductId <= 0)
+                return new ErrorResult("Silinecek ürün bulunamadı.");
+            var existingProduct = _productDal.Get(p => p.ProductId == product.ProductId);
+            if (existingProduct == null)
+                return new ErrorResult("Silinecek ürün bulunamadı.");
+            _productDal.Delete(existingProduct);
+            return new SuccessResult("Ürün başarıyla silindi.");
         }
 
         private IResult CheckIfProductCountOfCategoryCorrect(int categoryId)
