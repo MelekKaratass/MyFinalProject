@@ -1,4 +1,4 @@
-﻿using Business.Concrete;
+using Business.Concrete;
 using DataAccess.Concrete.EntityFramework;
 using DataAccess.Concrete.InMemory;
 
@@ -13,7 +13,7 @@ ProductTest();
 static void ProductTest()
 {
    
-    ProductManager productManager = new ProductManager(new EfProductDal(), new CategoryManager(new EfCategoryDal()));
+    ProductManager productManager = new ProductManager(new EfProductDal(), new CategoryManager(new EfCategoryDal(), new EfProductDal()));
 
     var result = productManager.GetProductDetails();
     if (result.Success)
@@ -31,7 +31,7 @@ static void ProductTest()
 
 static void CategoryTest()
 {
-    CategoryManager categoryManager = new CategoryManager(new EfCategoryDal());
+    CategoryManager categoryManager = new CategoryManager(new EfCategoryDal(), new EfProductDal());
     foreach (var category in categoryManager.GetAll().Data)
     {
         Console.WriteLine(category.CategoryName);
