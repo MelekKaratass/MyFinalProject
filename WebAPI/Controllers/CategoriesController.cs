@@ -1,6 +1,7 @@
-﻿using Business.Abstract;
+using Business.Abstract;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Entities.Concrete;
 
 namespace WebAPI.Controllers
 {
@@ -27,5 +28,18 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
+        [HttpPost("add")]
+        public IActionResult Add(Category category)
+        {
+            var result = _categoryService.Add(category);
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
+
+        [HttpPost("delete")]
+        public IActionResult Delete(Category category)
+        {
+            var result = _categoryService.Delete(category);
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
     }
 }
