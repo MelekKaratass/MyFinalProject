@@ -1,4 +1,4 @@
-﻿using Core.Utilities.Results;
+using Core.Utilities.Results;
 using Entities.Concrete;
 using Entities.DTOs;
 using System;
@@ -16,6 +16,7 @@ namespace Business.Abstract
         IDataResult<Product> GetById(int productId);
         IResult Update(Product product);
         IResult Add(Product product);
+        IResult Delete(Product product);
 
         //transactional: Bir metodun içinde birden fazla işlem yapılacaksa ve bu işlemlerden herhangi biri başarısız olursa diğer işlemler de geri alınır. Bu sayede veri bütünlüğü sağlanır. Örneğin bir ürün eklenirken stoktan düşülmesi gerekiyor. Eğer stoktan düşme işlemi başarısız olursa ürün ekleme işlemi de geri alınır. Bu sayede veri bütünlüğü sağlanır.
         IResult AddTransactionalTest(Product product);
